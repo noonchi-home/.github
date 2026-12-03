@@ -18,21 +18,6 @@ The resident has left the dining table and the cup is still there. If the robot 
 | 03 | **Proactive decision** | The agent reads the scene graph, decides when and how to help before being asked, and adjusts to the situation. |
 | 04 | **Self-reflection** | Every night the agent reviews help that went wrong and fixes the conditions and timers of the user FSM. |
 
-## How It Works
-
-1. **See.** A phone stands in for CLOiD's eyes. YOLO26 and Qwen3-VL-9B describe each scene only in ontology words, as a scene graph such as `(person, sitting on, sofa, living room)`.
-2. **Track.** Changes in the scene graph become triggers such as `person.location → not visible`, which move the user FSM between activities like *drinking* and *watching TV*.
-3. **Decide.** Qwen3.5-27B reads the user FSM transition and decides whether to act now, prepare a plan and wait, or cancel. When the resident moves on to the TV, it clears the cup. When they come back for the cup, it stops.
-4. **Reflect.** Each night it compares the day's triggers with the execution results and writes tomorrow's user FSM.
-
-The Node.js core (Sensing Module, Decision Agent, Execution Module) runs on Redis Streams with World State and a Neo4j graph for the ontology, the user and robot FSMs, and history. The vision and reasoning models run on one AWS EC2 g6e.2xlarge (NVIDIA L40S 48GB), reached over a Tailscale VPN.
-
-## Highlights
-
-- **About 1/5 of the cost.** Describing scenes with a 9B model in ontology words costs 0.51 against 2.56 for 27B with the ontology, with about 3 %p lower description accuracy (93.5% vs 96.4%).
-- **More events caught in time.** With the 9B ontology, 9 of 12 events were detected within the allowed window (vs 3 for 27B ontology), with fewer false positives (6 vs 10).
-- **Fits on a robot.** An 8B-class VLM needs about 5 GB of GPU memory, within the Jetson Thor (128 GB) used in robots such as 1X NEO and Atlas.
-
 ## Quick Links
 
 | Link | Contents |
