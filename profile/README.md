@@ -11,12 +11,6 @@ The resident has left the dining table and the cup is still there. If the robot 
 
 **NOONCHI tracks a user FSM with a home-robot ontology, and an agent decides the robot's action from events and context.** It is a prototype of the decision system for LG's home robot CLOiD.
 
-| | Idea | What it means |
-|---|---|---|
-| 01 | **Home-robot ontology** | The VLM, the FSM and the agent share one vocabulary, so they connect without translation and every decision leaves its evidence. |
-| 02 | **User FSM** | The FSM models the state of the person who lives in the home, not the robot or the objects, and the robot's actions follow from it. |
-| 03 | **Proactive decision** | The agent reads the scene graph, decides when and how to help before being asked, and adjusts to the situation. |
-| 04 | **Self-reflection** | Every night the agent reviews help that went wrong and fixes the conditions and timers of the user FSM. |
 
 ## Quick Links
 
