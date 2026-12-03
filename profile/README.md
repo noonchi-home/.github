@@ -17,7 +17,7 @@ The resident has left the dining table and the cup is still there. If the robot 
 | Link | Contents |
 |---|---|
 | [Code](https://github.com/noonchi-home/noonchi) | Architecture, implementation, and evaluation |
-| [Wiki](https://noonchi-home.github.io/wiki/) | Project documentation |
+| [Blog](https://noonchi-home.github.io/Blog/) | Project blog |
 
 ## Team
 
